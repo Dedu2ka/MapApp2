@@ -28,7 +28,7 @@ export default function Map({
   }) => void;
 }) {
   const [mapReady, setMapReady] = useState(false);
-  const db = useDatabase();
+  const db = useDatabase();   // Получаем объект базы данных через контекст(функции и тд)
 
   const handleLongPress = async (event: any) => {
     try {

@@ -26,7 +26,7 @@ export default function MarkerDetailsScreen({
   onClose: () => void;
 }) {
   const [previewImage, setPreviewImage] = useState<string | null>(null);
-  const db = useDatabase();
+  const db = useDatabase(); // Получаем доступ к методам работы с базой данных через контекст
 
   // Функция выбора изображения и сохранения в базе
   const pickImage = async () => {
@@ -44,7 +44,7 @@ export default function MarkerDetailsScreen({
 
       if (!result.canceled && result.assets.length > 0) {
         const uri = result.assets[0].uri;
-        const imageId = await db.addImage(Number(marker.id), uri);
+        const imageId = await db.addImage(Number(marker.id), uri);// Сохраняем изображение в базе данных и получаем id записи
 
         if (!imageId) {
           Alert.alert("Ошибка", "Не удалось добавить изображение в базу");
@@ -69,7 +69,7 @@ export default function MarkerDetailsScreen({
         style: "destructive",
         onPress: async () => {
           try {
-            const success = await db.deleteMarker(Number(marker.id));
+            const success = await db.deleteMarker(Number(marker.id));//Удаляем если получилось, то success true
             if (success) {
               setMarkers(markers.filter((m) => m.id !== marker.id));
               onClose();
@@ -91,7 +91,7 @@ export default function MarkerDetailsScreen({
       return;
     }
     try {
-      const success = await db.deleteImage(Number(imageId));
+      const success = await db.deleteImage(Number(imageId));//Удаляем если получилось, то success true
       if (success) {
         const newImages = marker.images.filter((img) => img.id !== imageId);
         const updatedMarker = { ...marker, images: newImages };
