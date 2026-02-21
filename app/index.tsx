@@ -5,7 +5,7 @@ import MarkerDetailsScreen from "./marker/[id]";
 import { MarkerItem } from "../types";
 import { DatabaseProvider, useDatabase } from "../contexts/DatabaseContext";// Импортируем провайдер базы данных(хранит функции состояния и ошибки) и хук для её использования
 
-// Внутренний компонент, который использует базу данных
+
 function MapScreenInner() {
   const db = useDatabase(); // Используем контекст базы данных
 
